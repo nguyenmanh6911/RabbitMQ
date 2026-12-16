@@ -1,6 +1,6 @@
 services:
   rabbitmq:
-    image: rabbitmq:4-management
+    image: rabbitmq:4-management-alpine
     hostname: rabbitmq
     ports:
       - "127.0.0.1:5672:5672"
