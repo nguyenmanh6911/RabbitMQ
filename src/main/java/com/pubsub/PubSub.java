@@ -14,17 +14,20 @@ public class PubSub {
     public static final String SHARED_EXCHANGE = "enrollments.shared";
     public static final String SHARED_QUEUE = "enrollments.shared.workers";
 
+    // tạo kết nối đen RabbitMQ
     public static Connection connect() throws Exception {
         ConnectionFactory factory = new ConnectionFactory();
         factory.setHost("localhost");
         return factory.newConnection();
     }
 
+    // mở kết nối đến sqlite
     public static java.sql.Connection openDb(String name) throws Exception {
         Files.createDirectories(Path.of("data"));
         return DriverManager.getConnection("jdbc:sqlite:data/" + name + ".db");
     }
 
+    // thiết lập exchange và queue
     public static String setupQueue(Channel channel, String service, String label, String[] args) throws Exception {
         boolean shared = Arrays.asList(args).contains("--shared");
         boolean setupOnly = Arrays.asList(args).contains("--setup-only");
@@ -37,7 +40,6 @@ public class PubSub {
         channel.queueBind(queue, exchange, "");
 
         if (setupOnly) {
-            System.out.println("[" + label + "] Đã tạo queue " + queue);
             return null;
         }
 
